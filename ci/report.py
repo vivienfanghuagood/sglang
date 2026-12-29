@@ -67,7 +67,8 @@ def verdict(res_dir: str) -> int:
     print("failed steps: " + (", ".join(failed) if failed else "none"))
     if status == "skipped":
         why = "; ".join(f"{k}: {v.get('detail', '')}" for k, v in steps.items())
-        print(f"::warning title=RDNA CI skipped::nothing was tested ({scrub(why)})")
+        why = scrub(why).replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+        print(f"::warning title=RDNA CI skipped::nothing was tested ({why})")
     out = os.environ.get("GITHUB_OUTPUT")
     if out:
         with open(out, "a") as f:
